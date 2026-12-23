@@ -10,3 +10,6 @@
 | Author's weights, a building counts from 10 m2 in the footprint | A > B > C (A first in 99.5% of random weightings) |
 | Author's weights, a building counts from 50 m2 in the footprint | A > B > C (A first in 86.4% of random weightings) |
 | Author's weights, a building counts from 100 m2 in the footprint | B > A > C (B first in 60.6% of random weightings) |
+| Author's weights, a building counts from 150 m2 in the footprint | A > B > C (A first in 69.8% of random weightings) |
+| Author's weights, a building counts from 200 m2 in the footprint | A > B > C (A first in 98.7% of random weightings) |
+| Author's weights, a building counts from 300 m2 in the footprint | A > B > C (A first in 92.7% of random weightings) |

@@ -38,8 +38,9 @@
 
 ## Later review (2026-12-23)
 
-- The building threshold decides the ranking: with buildings counted only from 100 square metres in the footprint,
-  variant B ranks first, not A. The README, the briefing note and the sensitivity table now say so.
+- The ranking depends on the building threshold: with buildings counted only from 100 square metres in the footprint,
+  variant B ranks first, not A; from 150 square metres A is first again. The README, the briefing note and the
+  sensitivity table now say so.
 - Variants B and C were labelled "under" a road, but less than a quarter of either tunnel lies under the Master Plan
   road zone. They are now "West" and "East", and the summary table gives the area under the road zone.
 - The area-by-zone table used the dominant zone of each lot; it now uses the zone under each part of the works.

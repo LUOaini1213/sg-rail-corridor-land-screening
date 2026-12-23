@@ -27,7 +27,7 @@ To show, from open data, which land a short underground link between the existin
 | Lots within 40 m of the structure (any part) | 49 | 53 | 60 |
 | Other lots, nearest part 40 to 60 m from the structure | 9 | 13 | 17 |
 
-- **Variant A (Direct) ranks first** under the author's weights and is ranked first under 99.6% of 2,000 random weightings (sensitivity in the README). It is best or tied best on 6 of 7 criteria, so the ranking says more about how the variants were drawn than about the method; with buildings counted only from 100 square metres in the footprint, variant B ranks first.
+- **Variant A (Direct) ranks first** under the author's weights and is ranked first under 99.6% of 2,000 random weightings (sensitivity in the README). It is best or tied best on 6 of 7 criteria, so the ranking says more about how the variants were drawn than about the method; with buildings counted only from 100 square metres in the footprint, variant B ranks first, and from 150 variant A again.
 - **The station box at the Bedok end is the main land issue in every variant**: it sits on town-centre lots zoned Commercial, Commercial & residential, Open space (7 to 8 lots), with 2 to 4 buildings inside the box.
 - **Tenure is mostly unknown.** Of the 60 lots touched by any variant, the number shown as State land in SLA's open layers is 1; road and park zoning are not evidence of tenure.
 - **The tunnels need a stratum, not the surface,** under 18 to 26 lots per variant: with the crown assumed at -5 m SHD, the tubes lie above the -30 m SHD default ownership depth that MinLaw described in 2015.

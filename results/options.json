@@ -139,6 +139,93 @@
       },
       "winner": "B",
       "winner_random_share": 0.606
+    },
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 7,
+          "in_surface_take": 4
+        },
+        "B": {
+          "above_tunnels": 6,
+          "in_surface_take": 5
+        },
+        "C": {
+          "above_tunnels": 6,
+          "in_surface_take": 5
+        }
+      },
+      "ranking": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold_m2": 150,
+      "total": {
+        "A": 0.82,
+        "B": 0.759403,
+        "C": 0.15
+      },
+      "winner": "A",
+      "winner_random_share": 0.698
+    },
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 5,
+          "in_surface_take": 4
+        },
+        "B": {
+          "above_tunnels": 5,
+          "in_surface_take": 5
+        },
+        "C": {
+          "above_tunnels": 5,
+          "in_surface_take": 5
+        }
+      },
+      "ranking": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold_m2": 200,
+      "total": {
+        "A": 0.97,
+        "B": 0.759403,
+        "C": 0.15
+      },
+      "winner": "A",
+      "winner_random_share": 0.9865
+    },
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 3,
+          "in_surface_take": 4
+        },
+        "B": {
+          "above_tunnels": 3,
+          "in_surface_take": 4
+        },
+        "C": {
+          "above_tunnels": 3,
+          "in_surface_take": 4
+        }
+      },
+      "ranking": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold_m2": 300,
+      "total": {
+        "A": 0.97,
+        "B": 0.909403,
+        "C": 0.3
+      },
+      "winner": "A",
+      "winner_random_share": 0.9265
     }
   ],
   "criteria": [

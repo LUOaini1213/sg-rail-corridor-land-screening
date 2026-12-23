@@ -125,6 +125,7 @@ def test_readme_sentences_about_buildings_and_roads_still_hold():
     assert bt[0]["threshold_m2"] == screening.MIN_BUILDING_M2 and bt[0]["ranking"] == o["ranking"]
     assert bt[0]["total"] == pytest.approx(o["total"])
     assert bt[3]["winner"] != o["ranking"][0]                # README: another variant "ranks first instead"
+    assert bt[3]["threshold_m2"] == 100 and all(r["winner"] == o["ranking"][0] for r in bt[4:])   # README: "first again" from 150
     s = json.loads((config.RESULTS / "screening.json").read_text(encoding="utf-8"))
     for v in s["variants"].values():
         zones = sum(z["permanent_subterranean"] for z in v["by_land_use_m2"].values())
