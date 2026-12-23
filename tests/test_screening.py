@@ -1,5 +1,6 @@
 """Screening checked on a hand-made 2 x 2 grid of lots (see conftest.grid_study)."""
 import math
+import types
 
 import geopandas as gpd
 import pandas as pd
@@ -121,6 +122,31 @@ def test_tenure_evidence_labels():
     assert screening.tenure_evidence(False, "ROAD") == "Unknown: Master Plan road zone"
     assert screening.tenure_evidence(False, "PARK") == "Unknown: Master Plan park or open space"
     assert screening.tenure_evidence(False, "RESIDENTIAL") == "Unknown"
+
+
+def test_zone_areas_follow_the_zone_under_the_works_not_the_lot(grid_study):
+    # one lot that is mostly RESIDENTIAL: the 20 m x 50 m strip over its ROAD part must be counted as road
+    lots = comps_gdf([{"LOT_KEY": "L1", "geometry": box(0, 0, 200, 100)}])
+    lu = comps_gdf([{"LU_DESC": "RESIDENTIAL", "geometry": box(0, 0, 150, 100)}, {"LU_DESC": "ROAD", "geometry": box(150, 0, 200, 100)}])
+    c = comps_gdf([one("T-TUN", "bored_tunnel", "permanent_subterranean", box(100, 0, 200, 20))])
+    z = screening.zone_overlay(screening.overlay(lots, c), lu)
+    assert z.set_index("land_use")["area_m2"].to_dict() == pytest.approx({"RESIDENTIAL": 1000.0, "ROAD": 1000.0})
+
+
+def test_distance_counts_match_lot_distances(grid_study):
+    """Lots within 40 m include one wholly under the structure; the 40-60 m count leaves out lots already within 40 m."""
+    lots = comps_gdf([{"LOT_KEY": "UNDER", "geometry": box(10, 10, 20, 20)},        # wholly under the box: in no band
+                      {"LOT_KEY": "NEAR", "geometry": box(120, 0, 200, 100)},       # 20 to 100 m away: in two bands
+                      {"LOT_KEY": "FAR", "geometry": box(0, 150, 100, 200)},        # 50 m away
+                      {"LOT_KEY": "OUT", "geometry": box(0, 300, 100, 400)}])
+    lu = comps_gdf([{"LU_DESC": "ROAD", "geometry": box(0, 0, 400, 400)}])
+    study = dict(grid_study, lots=lots, land_use=lu)
+    c = comps_gdf([one("T-BOX-S", "station_box", "permanent_surface", box(0, 0, 100, 100))])
+    attrs = screening.lot_attributes(lots, lu, None)
+    res = screening.screen_variant("T", None, c, study, attrs)
+    res["alignment"] = types.SimpleNamespace(length=1.0, arcs=[])
+    z = screening.summarise("T", "test", res, attrs)["zones"]
+    assert z["within_protection_distance_lots"] == 2 and z["only_in_safety_band_lots"] == 1
 
 
 def test_lot_schedule_on_the_grid(grid_study):

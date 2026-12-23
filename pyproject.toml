@@ -3,7 +3,7 @@ name = "sg-rail-corridor-land-screening"
 version = "0.1.0"
 description = "Land screening of a fictional rail corridor on Singapore open data (personal portfolio desk study)"
 requires-python = ">=3.11"
-license = { text = "MIT (code); data: see LICENSE and docs/data_sources.md" }
+license = { text = "MIT (code); data: see THIRD_PARTY_NOTICES.md and docs/data_sources.md" }
 authors = [{ name = "Wenjie Luo (LUOaini1213)" }]
 
 [tool.pytest.ini_options]

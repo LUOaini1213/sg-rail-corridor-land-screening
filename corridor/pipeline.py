@@ -168,6 +168,7 @@ def run(write_outputs: bool = True) -> dict:
     variants = {k: (full[k]["alignment"], full[k]["components"]) for k in full}
     check = corridor_check(variants, study)
     cmp = options.compare(summary, config.scoring())
+    cmp["building_threshold"] = options.building_threshold(summary, {k: r["buildings"] for k, r in full.items()}, config.scoring())
     geo = config.corridor()["geometry"]
     crown, invert = comp_mod.tunnel_levels(geo)
     params = {"zone_distances_m": screening.zone_distances(), "default_subterranean_level_m_shd": screening.default_subterranean_level_m_shd(),

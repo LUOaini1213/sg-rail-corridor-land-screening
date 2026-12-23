@@ -81,6 +81,13 @@ def overlay(lots: gpd.GeoDataFrame, comps: gpd.GeoDataFrame) -> gpd.GeoDataFrame
     return pieces[pieces["area_m2"] >= MIN_PIECE_M2].reset_index(drop=True)
 
 
+def zone_overlay(pieces: gpd.GeoDataFrame, land_use: gpd.GeoDataFrame) -> pd.DataFrame:
+    """Counted pieces split by the Master Plan zone they lie in (not by the dominant zone of their lot)."""
+    out = gpd.overlay(pieces[["take", "geometry"]], land_use[["LU_DESC", "geometry"]], how="intersection", keep_geom_type=True)
+    out["area_m2"] = out.area
+    return pd.DataFrame(out[["take", "LU_DESC", "area_m2"]]).rename(columns={"LU_DESC": "land_use"})
+
+
 def area_accounting(lots: gpd.GeoDataFrame, comps: gpd.GeoDataFrame, all_pieces: gpd.GeoDataFrame) -> pd.DataFrame:
     """For each component: its area = pieces counted + slivers + part in no lot (+ residual, which should be ~0;
     a positive overlap between lots would make the residual negative)."""
@@ -279,7 +286,7 @@ def screen_variant(key: str, al, comps: gpd.GeoDataFrame, study: dict, attrs: pd
     mpb = buildings_involved(comps, study["mp_buildings"], "OBJECTID", "BLDG_TYPE")
     sched = lot_schedule(key, pieces, attrs, zp, bld, buildings_by_lot(pieces, osm), crown, default_level)
     iface = existing_railway_interfaces(comps, study["rail_lines"], study["rail_stations"], distances)
-    return {"pieces": pieces, "accounting": acct, "zone_pieces": zp, "rings": rings, "structure": structure,
+    return {"pieces": pieces, "zone_takes": zone_overlay(pieces, study["land_use"]), "accounting": acct, "zone_pieces": zp, "rings": rings, "structure": structure,
             "buildings": bld, "roofs": roofs, "mp_buildings": mpb, "schedule": sched, "interfaces": iface,
             "alignment": al, "components": comps}
 
@@ -287,7 +294,7 @@ def screen_variant(key: str, al, comps: gpd.GeoDataFrame, study: dict, attrs: pd
 def summarise(key: str, label: str, res: dict, attrs: pd.DataFrame) -> dict:
     sched = res["schedule"]
     pieces = res["pieces"].merge(attrs[["LOT_KEY", "land_use", "state_land_indicated"]], on="LOT_KEY", how="left")
-    by_lu = pieces.pivot_table(index="land_use", columns="take", values="area_m2", aggfunc="sum").reindex(columns=TAKES).fillna(0.0)
+    by_lu = res["zone_takes"].pivot_table(index="land_use", columns="take", values="area_m2", aggfunc="sum").reindex(columns=TAKES).fillna(0.0)
     by_state = pieces.pivot_table(index="state_land_indicated", columns="take", values="area_m2", aggfunc="sum").reindex(columns=TAKES).fillna(0.0)
     bld = res["buildings"]
     in_scope = sched[sched["in_scope"]]
@@ -307,7 +314,11 @@ def summarise(key: str, label: str, res: dict, attrs: pd.DataFrame) -> dict:
     for b in BANDS:
         lots_b = sched[(sched[f"{b}_m2"] > 0) & (~sched["in_scope"])]
         zones[b] = {"lots_outside_footprint": int(len(lots_b)), "area_m2": float(sched[f"{b}_m2"].sum())}
-    zones["within_protection_distance_lots"] = int(((sched["first_reserve_m2"] + sched["protection_zone_m2"]) > 0).sum())
+    # the bands are measured outside the structure, so a lot wholly under it (distance 0) is in none of them
+    perm = sched["permanent_surface_m2"] + sched["permanent_subterranean_m2"]
+    within = (sched["first_reserve_m2"] + sched["protection_zone_m2"] + perm) > 0
+    zones["within_protection_distance_lots"] = int(within.sum())
+    zones["only_in_safety_band_lots"] = int(((sched["safety_zone_m2"] > 0) & ~within).sum())
     buildings = {
         "in_station_boxes": int(bld.loc[bld["component_type"] == "station_box", "building_id"].nunique()),
         "in_worksites": int(bld.loc[bld["component_type"] == "worksite", "building_id"].nunique()),

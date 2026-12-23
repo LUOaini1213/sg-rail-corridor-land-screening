@@ -10,7 +10,7 @@ To show, from open data, which land a short underground link between the existin
 
 ## What is affected
 
-| | A: Direct | B: West, under the north-south road | C: East, under the eastern road |
+| | A: Direct | B: West | C: East |
 |---|---|---|---|
 | Route length (m) | 1,301 | 1,335 | 1,479 |
 | Curves (radius 300 m) | 0 | 1 | 3 |
@@ -19,14 +19,15 @@ To show, from open data, which land a short underground link between the existin
 | Permanent surface take, station boxes (m2) | 7,200 | 7,200 | 7,200 |
 | Tunnel stratum (m2) | 21,627 | 22,351 | 25,463 |
 | - under lots not shown as State land (m2) | 20,105 | 20,402 | 25,463 |
+| - under the Master Plan road zone (m2) | 4,079 | 4,387 | 4,413 |
 | Temporary occupation, worksites (m2) | 17,000 | 17,000 | 17,000 |
 | Buildings inside boxes or worksites (OSM) | 7 | 8 | 7 |
 | Buildings above the tunnels (OSM) | 10 | 11 | 12 |
-| - of which URA-listed HDB blocks | 9 | 10 | 6 |
-| Lots within 40 m of the structure (any part) | 48 | 52 | 59 |
-| Other lots 40 to 60 m from the structure | 22 | 30 | 29 |
+| HDB blocks above the tunnels (URA layer, counted separately) | 9 | 10 | 6 |
+| Lots within 40 m of the structure (any part) | 49 | 53 | 60 |
+| Other lots, nearest part 40 to 60 m from the structure | 9 | 13 | 17 |
 
-- **Variant A (Direct) ranks first** under the author's weights and is ranked first under 99.6% of 2,000 random weightings (sensitivity in the README). It is best or tied best on 6 of 7 criteria, so the ranking says more about how the variants were drawn than about the method.
+- **Variant A (Direct) ranks first** under the author's weights and is ranked first under 99.6% of 2,000 random weightings (sensitivity in the README). It is best or tied best on 6 of 7 criteria, so the ranking says more about how the variants were drawn than about the method; with buildings counted only from 100 square metres in the footprint, variant B ranks first, and from 150 variant A again.
 - **The station box at the Bedok end is the main land issue in every variant**: it sits on town-centre lots zoned Commercial, Commercial & residential, Open space (7 to 8 lots), with 2 to 4 buildings inside the box.
 - **Tenure is mostly unknown.** Of the 60 lots touched by any variant, the number shown as State land in SLA's open layers is 1; road and park zoning are not evidence of tenure.
 - **The tunnels need a stratum, not the surface,** under 18 to 26 lots per variant: with the crown assumed at -5 m SHD, the tubes lie above the -30 m SHD default ownership depth that MinLaw described in 2015.
@@ -41,7 +42,7 @@ To show, from open data, which land a short underground link between the existin
 |---|---|---|
 | Tenure and title of every lot with an interest | Lot search on SLA's website shows lot particulars and any Land Acquisition Act gazette number (F20) | SLA |
 | Surface land for the station boxes | If not State land: declaration under s.5 Land Acquisition Act (F01, F02); compensation from market value at the notification or declaration date, capped by the zoning then in force (F04, F05) | SLA administers the Act (F06, F07) |
-| Tunnel stratum under private land | Declaration of a subterranean stratum only, s.5(1A) (F23), compensated on that stratum's market value (F24); confirm the depth in each State title (F21; current State Lands Act text not read, F22) | SLA |
+| Tunnel stratum under land that is not State land | Declaration of a subterranean stratum only, s.5(1A) (F23), compensated on that stratum's market value (F24); confirm the depth in each State title (F21; current State Lands Act text not read, F22) | SLA |
 | Worksites | State land: Temporary Occupation Licence (F08, F09). Other land: temporary occupation under s.42, ordinarily up to 3 continuous years, one month's notice (F10) | SLA |
 | Works next to existing stations | Worksites A-WS-N, B-WS-N lie within 6 m of an existing station outline: the first reserve, where site offices may not go (F18) and, next to underground structures, piling is not allowed except for listed cases considered case by case (F19); restricted activities need LTA's permission (F17) | LTA, Development & Building Control (Rail) (F37) |
 | Safeguarding the new corridor | Land within 40 m of a gazetted railway area forms the railway corridor (F12, F16); the Master Plan shows rail notations only diagrammatically (F27, F28); the Act's own text was not read (F34) | LTA; URA, which adopts the Master Plan (F31) |

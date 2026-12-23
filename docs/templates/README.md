@@ -19,6 +19,11 @@ horizontal variants are compared, the results go into a maintainable land databa
 land schedule, maps, a DXF and a two-page briefing note. Everything runs in Python on open data in SVY21
 (EPSG:3414) with GeoPandas.
 
+In short: each variant touches {{screening.headline.lots_in_scope_range.0}} to {{screening.headline.lots_in_scope_range.1}} lots, and only {{screening.headline.lots_state_any_variant}} of the {{screening.headline.lots_any_variant}} lots involved is shown as State land in open
+data, so the tenure of the others has to be confirmed first. Variant {{screening.headline.best}} scores best, but the
+order changes with the rule for counting buildings, so it is not a firm result. Main limits: approximate lot
+lines, assumed sizes and levels, no engineering check and no costs.
+
 ![The three fictional variants](figures/overview.png)
 
 ## Results at a glance
@@ -29,6 +34,11 @@ land schedule, maps, a DXF and a two-page briefing note. Everything runs in Pyth
   and under {{screening.headline.best_random_share:pct1}} of {{options.random_weights_n:,}} random weightings; it is best or tied best on
   {{screening.headline.best_count}} of {{screening.headline.n_criteria}} criteria. That says more about how the three variants were drawn than about any
   real alignment question.
+- **That lead depends on how buildings are counted.** A building counts from {{options.building_threshold.0.threshold_m2}} square metre in the footprint; counted from
+  {{options.building_threshold.3.threshold_m2}} square metres, variant {{options.building_threshold.3.winner}} ranks first instead (in {{options.building_threshold.3.winner_random_share:pct1}} of the random weightings),
+  and from {{options.building_threshold.4.threshold_m2}} square metres variant {{options.building_threshold.4.winner}} is first again. The variants differ by only a few buildings.
+- **No variant mainly follows a road**: {{screening.variants.A.by_land_use_m2.ROAD.permanent_subterranean:,.0f}} (A), {{screening.variants.B.by_land_use_m2.ROAD.permanent_subterranean:,.0f}} (B) and {{screening.variants.C.by_land_use_m2.ROAD.permanent_subterranean:,.0f}} (C) square metres of tunnel stratum lie under the
+  Master Plan road zone, less than a quarter of each.
 - **The station box at the Bedok end is the main land issue in every variant**: town-centre lots zoned
   {{screening.headline.box_s_zones_all:join}} ({{screening.headline.box_s_lots_range.0}} to {{screening.headline.box_s_lots_range.1}} lots), with {{screening.headline.box_s_buildings_range.0}} to {{screening.headline.box_s_buildings_range.1}} buildings inside the box.
 - **Tenure is mostly unknown from open data.** Of the {{screening.headline.lots_any_variant}} lots touched by any variant, the number
@@ -100,7 +110,8 @@ area = counted pieces + slivers + area outside any lot, with a largest residual 
 
 ![Land interest by type](figures/takes_by_variant.png)
 
-**Area by Master Plan zone (square metres; surface = station boxes, stratum = tunnels, temporary = worksites):**
+**Area by the Master Plan zone each part lies in (square metres; surface = station boxes, stratum = tunnels,
+temporary = worksites):**
 
 {{tables.land_use_by_take}}
 
@@ -109,6 +120,9 @@ area = counted pieces + slivers + area outside any lot, with a largest residual 
 {{tables.tenure}}
 
 {{tables.instruments}}
+
+`RAIL-ZONE` counts lots with land outside the structure and within {{screening.parameters.zone_distances_m.safety_zone:.0f}} m of it. One small lot lies wholly under the
+Bedok-end box, so the count is one lower than the two distance rows of the summary table added together.
 
 **Distances to the existing railway** (measured to the indicative Master Plan line and to the station outline;
 the structure edge is nearer than the line, so a band here is a lower bound on proximity):
@@ -199,7 +213,8 @@ No QGIS project file is included: none could be validated without QGIS, which wa
 - Lot lines are approximate and tenure is unknown for most lots; nothing here is a title search.
 - The Master Plan layers are indicative and its rail notations diagrammatic; distances to the existing railway
   are measured to indicative lines, not to structure edges.
-- OpenStreetMap buildings are volunteer-mapped; building counts depend on a {{screening.parameters.min_building_m2:.0f}} square metre threshold.
+- OpenStreetMap buildings are volunteer-mapped; building counts, and with them the ranking, depend on
+  a {{screening.parameters.min_building_m2:.0f}} square metre threshold (section "Comparing the variants"). Structures tagged as roofs are left out.
 - Sizes, positions and levels of the works are assumptions; no design criteria were checked and no ground
   levels were used. The comparison reflects the author's variants and weights.
 - Statutes were read from third-party copies of official consolidations; their in-force dates are in the fact sheet.
@@ -222,7 +237,8 @@ python scripts/check_quotes.py            # finds every VERIFIED quote in its so
 
 ## Licence and attribution
 
-Code and the author's text: MIT ([LICENSE](LICENSE)). Contains information from URA, SLA and LTA datasets
+Code and the author's text: MIT ([LICENSE](LICENSE)); data keep their own licences
+([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Contains information from URA, SLA and LTA datasets
 accessed on 2026-11-24 from data.gov.sg, which is made available under the terms of the Singapore Open Data
 Licence version 1.0; use of the datasets does not imply endorsement. Building footprints (c) OpenStreetMap
 contributors, ODbL 1.0; the `osm_buildings` layer and counts derived from it stay under the ODbL. Documents in

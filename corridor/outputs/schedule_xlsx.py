@@ -49,7 +49,7 @@ def make(full, summary, attrs, path: Path) -> dict:
         "Tenure evidence: only SLA's open layers of vacant State land, State land managed by agents and State reserves indicate State land; 'Unknown' means not shown there.",
         "Mechanism codes: ACQ-SURFACE = acquisition under s.5 Land Acquisition Act if not State land; ACQ-STRATUM = subterranean stratum only, s.5(1A);",
         "TEMP-OCC = temporary occupation under s.42 if not State land (TOL if it is); TOL = Temporary Occupation Licence; STATE-SURFACE / STATE-STRATUM = shown as State land;",
-        "RAIL-ZONE = within the 40 m railway corridor / protection distances (LTA controls). Facts and sources: docs/fact_sheet.md.",
+        "RAIL-ZONE = partly within 60 m of the structure (railway corridor and protection zone 40 m, safety zone 60 m; LTA controls). Facts and sources: docs/fact_sheet.md.",
         "Money is not shown: there is no public unit rate for compensation (see README).",
     ]
     _sheet(rd, lines)

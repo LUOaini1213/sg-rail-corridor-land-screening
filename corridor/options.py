@@ -90,6 +90,24 @@ def random_weights(scores: pd.DataFrame, n: int, seed: int) -> dict:
     return {v: first[v] / n for v in scores.index}
 
 
+def building_threshold(summary: dict, buildings: dict, cfg: dict) -> list[dict]:
+    """The comparison repeated with building counts that need more of a building inside the footprint."""
+    out = []
+    for t in cfg["sensitivity"]["building_threshold_m2"]:
+        alt, counts = {}, {}
+        for v, s in summary.items():
+            b = buildings[v][buildings[v]["area_in_footprint_m2"] >= t]
+            tun = b["component_type"] == "bored_tunnel"
+            counts[v] = {"in_surface_take": int(b.loc[~tun, "building_id"].nunique()),
+                         "above_tunnels": int(b.loc[tun, "building_id"].nunique())}
+            alt[v] = dict(s, buildings=counts[v])
+        c = compare(alt, cfg)
+        win = c["ranking"][0]
+        out.append({"threshold_m2": t, "counts": counts, "total": c["total"], "ranking": c["ranking"], "winner": win,
+                    "winner_random_share": c["random_weights_first_share"][win]})
+    return out
+
+
 def compare(summary: dict, cfg: dict) -> dict:
     crit = cfg["criteria"]
     raw = criteria_table(summary, crit)

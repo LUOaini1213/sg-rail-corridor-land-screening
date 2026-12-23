@@ -28,4 +28,5 @@ criteria:
 sensitivity:
   one_at_a_time_factor: [0.5, 1.5]   # each weight in turn multiplied by these, then all weights renormalised
   random_weights: {n: 2000, seed: 20261124}   # weights drawn uniformly from the simplex (Dirichlet with all alphas 1)
+  building_threshold_m2: [1, 10, 50, 100, 150, 200, 300]   # a building counts when at least this much of it lies in the footprint (the screening uses 1)
   tie_tolerance: 0.05                 # values within 5 % of the best count as equal to the best in the tie variant

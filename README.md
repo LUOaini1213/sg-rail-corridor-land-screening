@@ -19,11 +19,16 @@ horizontal variants are compared, the results go into a maintainable land databa
 land schedule, maps, a DXF and a two-page briefing note. Everything runs in Python on open data in SVY21
 (EPSG:3414) with GeoPandas.
 
+In short: each variant touches 33 to 43 lots, and only 1 of the 60 lots involved is shown as State land in open
+data, so the tenure of the others has to be confirmed first. Variant A scores best, but the
+order changes with the rule for counting buildings, so it is not a firm result. Main limits: approximate lot
+lines, assumed sizes and levels, no engineering check and no costs.
+
 ![The three fictional variants](figures/overview.png)
 
 ## Results at a glance
 
-| | A: Direct | B: West, under the north-south road | C: East, under the eastern road |
+| | A: Direct | B: West | C: East |
 |---|---|---|---|
 | Route length (m) | 1,301 | 1,335 | 1,479 |
 | Curves (radius 300 m) | 0 | 1 | 3 |
@@ -32,17 +37,23 @@ land schedule, maps, a DXF and a two-page briefing note. Everything runs in Pyth
 | Permanent surface take, station boxes (m2) | 7,200 | 7,200 | 7,200 |
 | Tunnel stratum (m2) | 21,627 | 22,351 | 25,463 |
 | - under lots not shown as State land (m2) | 20,105 | 20,402 | 25,463 |
+| - under the Master Plan road zone (m2) | 4,079 | 4,387 | 4,413 |
 | Temporary occupation, worksites (m2) | 17,000 | 17,000 | 17,000 |
 | Buildings inside boxes or worksites (OSM) | 7 | 8 | 7 |
 | Buildings above the tunnels (OSM) | 10 | 11 | 12 |
-| - of which URA-listed HDB blocks | 9 | 10 | 6 |
-| Lots within 40 m of the structure (any part) | 48 | 52 | 59 |
-| Other lots 40 to 60 m from the structure | 22 | 30 | 29 |
+| HDB blocks above the tunnels (URA layer, counted separately) | 9 | 10 | 6 |
+| Lots within 40 m of the structure (any part) | 49 | 53 | 60 |
+| Other lots, nearest part 40 to 60 m from the structure | 9 | 13 | 17 |
 
 - **Variant A (Direct) ranks first** under the author's weights, under equal weights,
   and under 99.6% of 2,000 random weightings; it is best or tied best on
   6 of 7 criteria. That says more about how the three variants were drawn than about any
   real alignment question.
+- **That lead depends on how buildings are counted.** A building counts from 1 square metre in the footprint; counted from
+  100 square metres, variant B ranks first instead (in 60.6% of the random weightings),
+  and from 150 square metres variant A is first again. The variants differ by only a few buildings.
+- **No variant mainly follows a road**: 4,079 (A), 4,387 (B) and 4,413 (C) square metres of tunnel stratum lie under the
+  Master Plan road zone, less than a quarter of each.
 - **The station box at the Bedok end is the main land issue in every variant**: town-centre lots zoned
   Commercial, Commercial & residential, Open space (7 to 8 lots), with 2 to 4 buildings inside the box.
 - **Tenure is mostly unknown from open data.** Of the 60 lots touched by any variant, the number
@@ -114,20 +125,21 @@ area = counted pieces + slivers + area outside any lot, with a largest residual 
 
 ![Land interest by type](figures/takes_by_variant.png)
 
-**Area by Master Plan zone (square metres; surface = station boxes, stratum = tunnels, temporary = worksites):**
+**Area by the Master Plan zone each part lies in (square metres; surface = station boxes, stratum = tunnels,
+temporary = worksites):**
 
 | Master Plan zone | A surface | A stratum | A temporary | B surface | B stratum | B temporary | C surface | C stratum | C temporary |
 |---|---|---|---|---|---|---|---|---|---|
-| Commercial | 805 | - | 7,048 | 872 | - | 6,048 | 827 | - | 5,959 |
-| Commercial & residential | 924 | 1,843 | 3,084 | 1,026 | 6,262 | 3,856 | 1,037 | 2,129 | 3,877 |
-| Educational institution | - | 2,746 | - | - | 1,633 | - | - | 5,057 | - |
-| Open space | 1,872 | - | 68 | 1,701 | - | 296 | 1,737 | - | 364 |
+| Commercial | 805 | - | 7,049 | 872 | - | 6,049 | 826 | - | 5,959 |
+| Commercial & residential | 924 | 1,592 | 3,083 | 1,026 | 6,173 | 3,855 | 1,037 | 1,923 | 3,877 |
+| Educational institution | - | 2,746 | - | - | 1,633 | - | - | 4,666 | - |
+| Open space | 1,872 | - | 68 | 1,701 | - | 296 | 1,737 | 392 | 364 |
 | Park | 1,156 | - | 2,643 | 869 | - | 2,650 | - | - | 847 |
-| Place of worship | - | - | - | - | - | - | - | 144 | - |
-| Reserve site | - | 806 | - | - | 16 | - | - | 138 | - |
-| Residential | 397 | 11,295 | 959 | 343 | 10,151 | 410 | - | 13,824 | - |
-| Residential with commercial at 1st storey | - | 1,091 | - | - | 93 | - | - | 19 | - |
-| Road | 2,047 | 3,845 | 3,198 | 2,388 | 4,197 | 3,740 | 3,600 | 4,151 | 5,953 |
+| Place of worship | - | - | - | - | - | - | - | 77 | - |
+| Reserve site | - | 1,912 | - | - | 58 | - | - | 261 | - |
+| Residential | 397 | 10,444 | 960 | 344 | 10,024 | 410 | - | 13,727 | - |
+| Residential with commercial at 1st storey | - | 854 | - | - | 77 | - | - | 5 | - |
+| Road | 2,047 | 4,079 | 3,198 | 2,388 | 4,387 | 3,740 | 3,600 | 4,413 | 5,953 |
 
 **What the open data say about tenure, and the mechanisms each variant points to (lots):**
 
@@ -147,6 +159,9 @@ area = counted pieces + slivers + area outside any lot, with a largest residual 
 | `STATE-SURFACE` | 1 | 1 | 0 |
 | `TEMP-OCC` | 14 | 14 | 16 |
 | `TOL` | 1 | 1 | 0 |
+
+`RAIL-ZONE` counts lots with land outside the structure and within 60 m of it. One small lot lies wholly under the
+Bedok-end box, so the count is one lower than the two distance rows of the summary table added together.
 
 **Distances to the existing railway** (measured to the indicative Master Plan line and to the station outline;
 the structure edge is nearer than the line, so a band here is a lower bound on proximity):
@@ -181,7 +196,7 @@ author's ASSUMPTION ([inputs/scoring.yaml](inputs/scoring.yaml)).
 | Lots with any land interest (count) | 0.15 | 35 (0.80) | 33 (1.00) | 43 (0.00) |
 | Buildings inside boxes or worksites (count) | 0.15 | 7 (1.00) | 8 (0.00) | 7 (1.00) |
 | Buildings above the tunnels (count) | 0.15 | 10 (1.00) | 11 (0.50) | 12 (0.00) |
-| Lots within the 40 m protection distance of the structure (count) | 0.10 | 48 (1.00) | 52 (0.64) | 59 (0.00) |
+| Lots within the 40 m protection distance of the structure (count) | 0.10 | 49 (1.00) | 53 (0.64) | 60 (0.00) |
 | Route length (m) | 0.10 | 1,301 (1.00) | 1,335 (0.81) | 1,479 (0.00) |
 | **Weighted score** | 1.00 | **0.97** | **0.68** | **0.15** |
 
@@ -193,6 +208,13 @@ author's ASSUMPTION ([inputs/scoring.yaml](inputs/scoring.yaml)).
 | Each weight x0.5 or x1.5 in turn (14 runs) | same winner in 14 of 14 |
 | Each criterion left out in turn (7 runs) | same winner in 7 of 7 |
 | 2,000 random weightings: share ranked first | A 99.6%, B 0.4%, C 0.0% |
+| Author's weights, a building counts from 1 m2 in the footprint | A > B > C (A first in 99.6% of random weightings) |
+| Author's weights, a building counts from 10 m2 in the footprint | A > B > C (A first in 99.5% of random weightings) |
+| Author's weights, a building counts from 50 m2 in the footprint | A > B > C (A first in 86.4% of random weightings) |
+| Author's weights, a building counts from 100 m2 in the footprint | B > A > C (B first in 60.6% of random weightings) |
+| Author's weights, a building counts from 150 m2 in the footprint | A > B > C (A first in 69.8% of random weightings) |
+| Author's weights, a building counts from 200 m2 in the footprint | A > B > C (A first in 98.7% of random weightings) |
+| Author's weights, a building counts from 300 m2 in the footprint | A > B > C (A first in 92.7% of random weightings) |
 
 ![Comparison](figures/comparison.png)
 
@@ -228,7 +250,7 @@ No QGIS project file is included: none could be validated without QGIS, which wa
 
 ## 8. How it was checked
 
-- **97 offline tests** (network blocked) on hand-computed shapes and the committed extract: circular-arc
+- **102 offline tests** (network blocked) on hand-computed shapes and the committed extract: circular-arc
   fillets against hand values, band area equals width times centre-line length, ring areas of the protection
   distances, area conservation per component, the SVY21 round trip (error below 1e-06 m), instrument routing,
   each database rule against a planted error, the workbook totals, DXF read-back, the briefing page count, and
@@ -237,7 +259,7 @@ No QGIS project file is included: none could be validated without QGIS, which wa
   area accounting, scoring, the database update and the outputs, with the golden comparisons left out so that a
   kill must come from a behavioural test. First run: 48 of 55 caught. Each survivor
   (C03, S06, S07, S08, D04, D10, R02) got a test in `tests/test_round2.py`; the final run, which also includes mutants
-  written for code added after the first run, caught 57 of 57 (`results/mutation.json`).
+  written for code added after the first run, caught 61 of 61 (`results/mutation.json`).
 - **Quotes**: `scripts/check_quotes.py` downloads each source again and finds all 33 of
   33 VERIFIED quotes in it (`results/quote_check.json`; needs the network, so not in CI).
 - **CI** (`.github/workflows/ci.yml`) runs the tests, rebuilds results, outputs and documents offline from the
@@ -269,7 +291,8 @@ No QGIS project file is included: none could be validated without QGIS, which wa
 - Lot lines are approximate and tenure is unknown for most lots; nothing here is a title search.
 - The Master Plan layers are indicative and its rail notations diagrammatic; distances to the existing railway
   are measured to indicative lines, not to structure edges.
-- OpenStreetMap buildings are volunteer-mapped; building counts depend on a 1 square metre threshold.
+- OpenStreetMap buildings are volunteer-mapped; building counts, and with them the ranking, depend on
+  a 1 square metre threshold (section "Comparing the variants"). Structures tagged as roofs are left out.
 - Sizes, positions and levels of the works are assumptions; no design criteria were checked and no ground
   levels were used. The comparison reflects the author's variants and weights.
 - Statutes were read from third-party copies of official consolidations; their in-force dates are in the fact sheet.
@@ -292,7 +315,8 @@ python scripts/check_quotes.py            # finds every VERIFIED quote in its so
 
 ## Licence and attribution
 
-Code and the author's text: MIT ([LICENSE](LICENSE)). Contains information from URA, SLA and LTA datasets
+Code and the author's text: MIT ([LICENSE](LICENSE)); data keep their own licences
+([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Contains information from URA, SLA and LTA datasets
 accessed on 2026-11-24 from data.gov.sg, which is made available under the terms of the Singapore Open Data
 Licence version 1.0; use of the datasets does not imply endorsement. Building footprints (c) OpenStreetMap
 contributors, ODbL 1.0; the `osm_buildings` layer and counts derived from it stay under the ODbL. Documents in

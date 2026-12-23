@@ -5,7 +5,8 @@ its text extracted (PDF with pypdf, HTML with the standard-library parser), and 
 after removing whitespace and folding quotes and case, because PDF text extraction drops or adds spaces.
 The SHA-256 of what was downloaded is compared with the one recorded in facts.yaml (a changed page is
 reported, not treated as a failure). Copies are kept in data/raw/sources/ (git-ignored), never committed.
-Writes results/quote_check.json.
+Writes results/quote_check.json only when every VERIFIED row was checked: a run in which a source could not be
+downloaded lists what is missing, leaves the committed record alone and exits 1.
 
 Usage: python scripts/check_quotes.py
 """
@@ -91,8 +92,12 @@ def main() -> int:
     checked = sum(1 for v in report["facts"].values() if v is not None)
     report["summary"] = {"verified_rows": sum(r["status"] == "VERIFIED" for r in f["facts"]), "checked": checked, "found": found,
                          "not_found": [k for k, v in report["facts"].items() if v is False]}
-    (config.RESULTS / "quote_check.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report["summary"], indent=1))
+    if checked < report["summary"]["verified_rows"]:
+        print("not checked:", [k for k, v in report["facts"].items() if v is None],
+              {k: v["error"] for k, v in report["sources"].items() if "error" in v})
+        return 1
+    (config.RESULTS / "quote_check.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     return 0 if not report["summary"]["not_found"] else 1
 
 
