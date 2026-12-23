@@ -23,6 +23,124 @@
       "buildings_in_surface_take"
     ]
   },
+  "building_threshold": [
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 10,
+          "in_surface_take": 7
+        },
+        "B": {
+          "above_tunnels": 11,
+          "in_surface_take": 8
+        },
+        "C": {
+          "above_tunnels": 12,
+          "in_surface_take": 7
+        }
+      },
+      "ranking": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold_m2": 1,
+      "total": {
+        "A": 0.97,
+        "B": 0.684403,
+        "C": 0.15
+      },
+      "winner": "A",
+      "winner_random_share": 0.996
+    },
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 8,
+          "in_surface_take": 7
+        },
+        "B": {
+          "above_tunnels": 9,
+          "in_surface_take": 8
+        },
+        "C": {
+          "above_tunnels": 12,
+          "in_surface_take": 7
+        }
+      },
+      "ranking": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold_m2": 10,
+      "total": {
+        "A": 0.97,
+        "B": 0.721903,
+        "C": 0.15
+      },
+      "winner": "A",
+      "winner_random_share": 0.9945
+    },
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 8,
+          "in_surface_take": 5
+        },
+        "B": {
+          "above_tunnels": 7,
+          "in_surface_take": 7
+        },
+        "C": {
+          "above_tunnels": 9,
+          "in_surface_take": 7
+        }
+      },
+      "ranking": [
+        "A",
+        "B",
+        "C"
+      ],
+      "threshold_m2": 50,
+      "total": {
+        "A": 0.895,
+        "B": 0.759403,
+        "C": 0.0
+      },
+      "winner": "A",
+      "winner_random_share": 0.8635
+    },
+    {
+      "counts": {
+        "A": {
+          "above_tunnels": 8,
+          "in_surface_take": 5
+        },
+        "B": {
+          "above_tunnels": 6,
+          "in_surface_take": 5
+        },
+        "C": {
+          "above_tunnels": 8,
+          "in_surface_take": 6
+        }
+      },
+      "ranking": [
+        "B",
+        "A",
+        "C"
+      ],
+      "threshold_m2": 100,
+      "total": {
+        "A": 0.82,
+        "B": 0.909403,
+        "C": 0.0
+      },
+      "winner": "B",
+      "winner_random_share": 0.606
+    }
+  ],
   "criteria": [
     {
       "discriminates": true,
@@ -306,7 +424,7 @@
       "buildings_in_surface_take": 7.0,
       "length_m": 1301.239793,
       "lots_in_scope": 35.0,
-      "lots_within_protection_distance": 48.0,
+      "lots_within_protection_distance": 49.0,
       "permanent_surface_not_state_m2": 6803.043322,
       "subterranean_not_state_m2": 20105.129392
     },
@@ -315,7 +433,7 @@
       "buildings_in_surface_take": 8.0,
       "length_m": 1334.837164,
       "lots_in_scope": 33.0,
-      "lots_within_protection_distance": 52.0,
+      "lots_within_protection_distance": 53.0,
       "permanent_surface_not_state_m2": 6856.619937,
       "subterranean_not_state_m2": 20402.35272
     },
@@ -324,7 +442,7 @@
       "buildings_in_surface_take": 7.0,
       "length_m": 1478.829929,
       "lots_in_scope": 43.0,
-      "lots_within_protection_distance": 59.0,
+      "lots_within_protection_distance": 60.0,
       "permanent_surface_not_state_m2": 7200.0,
       "subterranean_not_state_m2": 25462.719666
     }

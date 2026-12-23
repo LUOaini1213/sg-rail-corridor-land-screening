@@ -161,48 +161,48 @@
       "by_land_use_m2": {
         "COMMERCIAL": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 804.650193,
-          "temporary_surface": 7048.475142
+          "permanent_surface": 804.514614,
+          "temporary_surface": 7048.776028
         },
         "COMMERCIAL & RESIDENTIAL": {
-          "permanent_subterranean": 1842.868004,
-          "permanent_surface": 923.586188,
-          "temporary_surface": 3083.777788
+          "permanent_subterranean": 1592.415378,
+          "permanent_surface": 923.527533,
+          "temporary_surface": 3083.400584
         },
         "EDUCATIONAL INSTITUTION": {
-          "permanent_subterranean": 2746.391276,
+          "permanent_subterranean": 2745.915498,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "OPEN SPACE": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 1871.670291,
-          "temporary_surface": 67.666152
+          "permanent_surface": 1871.864524,
+          "temporary_surface": 67.74247
         },
         "PARK": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 1155.835581,
-          "temporary_surface": 2643.019274
+          "permanent_surface": 1155.745611,
+          "temporary_surface": 2642.819792
         },
         "RESERVE SITE": {
-          "permanent_subterranean": 806.298544,
+          "permanent_subterranean": 1911.526483,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "RESIDENTIAL": {
-          "permanent_subterranean": 11295.158874,
-          "permanent_surface": 396.863349,
-          "temporary_surface": 959.370132
+          "permanent_subterranean": 10443.864933,
+          "permanent_surface": 397.013832,
+          "temporary_surface": 959.59582
         },
         "RESIDENTIAL WITH COMMERCIAL AT 1ST STOREY": {
-          "permanent_subterranean": 1090.946629,
+          "permanent_subterranean": 854.463935,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "ROAD": {
-          "permanent_subterranean": 3845.116211,
-          "permanent_surface": 2047.30107,
-          "temporary_surface": 3197.610594
+          "permanent_subterranean": 4078.593311,
+          "permanent_surface": 2047.240556,
+          "temporary_surface": 3197.584388
         }
       },
       "by_state_land_indication_m2": {
@@ -317,6 +317,7 @@
           "area_m2": 16027.520391,
           "lots_outside_footprint": 5
         },
+        "only_in_safety_band_lots": 9,
         "protection_zone": {
           "area_m2": 95046.926921,
           "lots_outside_footprint": 16
@@ -325,7 +326,7 @@
           "area_m2": 59297.071953,
           "lots_outside_footprint": 22
         },
-        "within_protection_distance_lots": 48
+        "within_protection_distance_lots": 49
       }
     },
     "B": {
@@ -343,48 +344,48 @@
       "by_land_use_m2": {
         "COMMERCIAL": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 872.497389,
-          "temporary_surface": 6048.399229
+          "permanent_surface": 872.384976,
+          "temporary_surface": 6048.60039
         },
         "COMMERCIAL & RESIDENTIAL": {
-          "permanent_subterranean": 6261.793087,
-          "permanent_surface": 1026.234327,
-          "temporary_surface": 3855.653674
+          "permanent_subterranean": 6173.134179,
+          "permanent_surface": 1026.143249,
+          "temporary_surface": 3855.294532
         },
         "EDUCATIONAL INSTITUTION": {
-          "permanent_subterranean": 1632.935953,
+          "permanent_subterranean": 1632.897248,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "OPEN SPACE": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 1701.268285,
-          "temporary_surface": 295.947097
+          "permanent_surface": 1701.471775,
+          "temporary_surface": 296.105078
         },
         "PARK": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 868.95868,
-          "temporary_surface": 2650.199781
+          "permanent_surface": 868.891586,
+          "temporary_surface": 2650.033251
         },
         "RESERVE SITE": {
-          "permanent_subterranean": 16.356444,
+          "permanent_subterranean": 58.245404,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "RESIDENTIAL": {
-          "permanent_subterranean": 10150.52264,
-          "permanent_surface": 343.380063,
-          "temporary_surface": 409.537329
+          "permanent_subterranean": 10023.58811,
+          "permanent_surface": 343.547409,
+          "temporary_surface": 409.787045
         },
         "RESIDENTIAL WITH COMMERCIAL AT 1ST STOREY": {
-          "permanent_subterranean": 93.352528,
+          "permanent_subterranean": 76.912537,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "ROAD": {
-          "permanent_subterranean": 4196.523598,
-          "permanent_surface": 2387.661257,
-          "temporary_surface": 3740.26289
+          "permanent_subterranean": 4386.706773,
+          "permanent_surface": 2387.561004,
+          "temporary_surface": 3740.179705
         }
       },
       "by_state_land_indication_m2": {
@@ -468,7 +469,7 @@
         "TEMP-OCC": 14,
         "TOL": 1
       },
-      "label": "West, under the north-south road",
+      "label": "West",
       "length_m": 1334.837164,
       "slivers": {
         "area_m2": 0.996857,
@@ -499,6 +500,7 @@
           "area_m2": 16430.85021,
           "lots_outside_footprint": 4
         },
+        "only_in_safety_band_lots": 13,
         "protection_zone": {
           "area_m2": 97331.540469,
           "lots_outside_footprint": 22
@@ -507,7 +509,7 @@
           "area_m2": 60640.638977,
           "lots_outside_footprint": 30
         },
-        "within_protection_distance_lots": 52
+        "within_protection_distance_lots": 53
       }
     },
     "C": {
@@ -525,53 +527,53 @@
       "by_land_use_m2": {
         "COMMERCIAL": {
           "permanent_subterranean": 0.0,
-          "permanent_surface": 826.504235,
-          "temporary_surface": 5959.103257
+          "permanent_surface": 826.403219,
+          "temporary_surface": 5959.282939
         },
         "COMMERCIAL & RESIDENTIAL": {
-          "permanent_subterranean": 2128.967106,
-          "permanent_surface": 1036.604577,
-          "temporary_surface": 3877.092932
+          "permanent_subterranean": 1922.619463,
+          "permanent_surface": 1036.504639,
+          "temporary_surface": 3876.741514
         },
         "EDUCATIONAL INSTITUTION": {
-          "permanent_subterranean": 5057.118897,
+          "permanent_subterranean": 4665.803538,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "OPEN SPACE": {
-          "permanent_subterranean": 0.0,
-          "permanent_surface": 1736.891188,
-          "temporary_surface": 363.803811
+          "permanent_subterranean": 391.549343,
+          "permanent_surface": 1737.092142,
+          "temporary_surface": 363.975547
         },
         "PARK": {
           "permanent_subterranean": 0.0,
           "permanent_surface": 0.0,
-          "temporary_surface": 847.238186
+          "temporary_surface": 847.388261
         },
         "PLACE OF WORSHIP": {
-          "permanent_subterranean": 143.731793,
+          "permanent_subterranean": 76.626891,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "RESERVE SITE": {
-          "permanent_subterranean": 137.789317,
+          "permanent_subterranean": 260.635561,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "RESIDENTIAL": {
-          "permanent_subterranean": 13824.35852,
+          "permanent_subterranean": 13726.888345,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "RESIDENTIAL WITH COMMERCIAL AT 1ST STOREY": {
-          "permanent_subterranean": 19.430967,
+          "permanent_subterranean": 5.194617,
           "permanent_surface": 0.0,
           "temporary_surface": 0.0
         },
         "ROAD": {
-          "permanent_subterranean": 4151.323066,
+          "permanent_subterranean": 4413.401908,
           "permanent_surface": 3600.0,
-          "temporary_surface": 5952.761814
+          "temporary_surface": 5952.611739
         }
       },
       "by_state_land_indication_m2": {
@@ -647,7 +649,7 @@
         "RAIL-ZONE": 76,
         "TEMP-OCC": 16
       },
-      "label": "East, under the eastern road",
+      "label": "East",
       "length_m": 1478.829929,
       "slivers": {
         "area_m2": 0.0,
@@ -677,6 +679,7 @@
           "area_m2": 18158.677849,
           "lots_outside_footprint": 4
         },
+        "only_in_safety_band_lots": 17,
         "protection_zone": {
           "area_m2": 107123.003105,
           "lots_outside_footprint": 19
@@ -685,7 +688,7 @@
           "area_m2": 66399.459903,
           "lots_outside_footprint": 29
         },
-        "within_protection_distance_lots": 59
+        "within_protection_distance_lots": 60
       }
     }
   }

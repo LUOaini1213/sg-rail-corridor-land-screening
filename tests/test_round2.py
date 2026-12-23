@@ -102,3 +102,42 @@ def test_buildings_by_lot_counts_each_building_once_per_lot(grid_study):
     ], geometry="geometry", crs=config.SVY21)
     pieces = screening.overlay(grid_study["lots"], comps)
     assert screening.buildings_by_lot(pieces, osm) == {"L1": 2}
+
+
+def test_building_threshold_is_applied_to_the_area_in_the_footprint():
+    crit = [{"key": "buildings_in_surface_take", "label": "b", "weight": 0.6}, {"key": "buildings_above_tunnels", "label": "t", "weight": 0.4}]
+    cfg = {"criteria": crit, "sensitivity": {"one_at_a_time_factor": [0.5], "random_weights": {"n": 10, "seed": 1},
+                                             "building_threshold_m2": [1, 100]}}
+    b = lambda rows: pd.DataFrame(rows, columns=["component_type", "building_id", "area_in_footprint_m2"])
+    summary = {k: {"totals": {}, "length_m": 1.0, "buildings": {}} for k in ("A", "B")}
+    buildings = {"A": b([("station_box", "1", 500.0), ("worksite", "1", 200.0), ("bored_tunnel", "2", 100.0)]),
+                 "B": b([("worksite", "3", 5.0), ("worksite", "4", 5.0), ("bored_tunnel", "5", 99.0)])}
+    low, high = options.building_threshold(summary, buildings, cfg)
+    assert low["counts"] == {"A": {"in_surface_take": 1, "above_tunnels": 1}, "B": {"in_surface_take": 2, "above_tunnels": 1}}
+    assert high["counts"] == {"A": {"in_surface_take": 1, "above_tunnels": 1}, "B": {"in_surface_take": 0, "above_tunnels": 0}}
+    assert (low["winner"], high["winner"]) == ("A", "B")
+
+
+def test_readme_sentences_about_buildings_and_roads_still_hold():
+    import json
+    o = json.loads((config.RESULTS / "options.json").read_text(encoding="utf-8"))
+    bt = o["building_threshold"]
+    assert bt[0]["threshold_m2"] == screening.MIN_BUILDING_M2 and bt[0]["ranking"] == o["ranking"]
+    assert bt[0]["total"] == pytest.approx(o["total"])
+    assert bt[3]["winner"] != o["ranking"][0]                # README: another variant "ranks first instead"
+    s = json.loads((config.RESULTS / "screening.json").read_text(encoding="utf-8"))
+    for v in s["variants"].values():
+        zones = sum(z["permanent_subterranean"] for z in v["by_land_use_m2"].values())
+        total = v["totals"]["permanent_subterranean_m2"]
+        assert zones == pytest.approx(total, rel=1e-4)
+        assert v["by_land_use_m2"]["ROAD"]["permanent_subterranean"] < 0.25 * total   # README: "less than a quarter"
+    assert s["headline"]["lots_state_any_variant"] == 1      # README: "only 1 ... is shown"
+
+
+def test_quote_check_fails_when_sources_cannot_be_read(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(config.ROOT / "scripts"))
+    import check_quotes
+    monkeypatch.setattr(config, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(config, "RESULTS", tmp_path)
+    assert check_quotes.main() == 1                          # the network is blocked: nothing could be checked
+    assert not (tmp_path / "quote_check.json").exists()

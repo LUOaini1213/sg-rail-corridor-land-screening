@@ -2,7 +2,7 @@
   "equivalent_reasons": {},
   "final": {
     "equivalent": 0,
-    "killed": 57,
+    "killed": 61,
     "mutants": [
       {
         "bug": "bearing measured from east, anticlockwise",
@@ -243,6 +243,27 @@
         "status": "killed"
       },
       {
+        "bug": "whole piece booked to every zone it touches",
+        "file": "corridor/screening.py",
+        "first_failing_test": "tests/test_screening.py::test_zone_areas_follow_the_zone_under_the_works_not_the_lot",
+        "id": "A11",
+        "status": "killed"
+      },
+      {
+        "bug": "a lot wholly under the structure not counted within 40 m",
+        "file": "corridor/screening.py",
+        "first_failing_test": "tests/test_screening.py::test_distance_counts_match_lot_distances",
+        "id": "A12",
+        "status": "killed"
+      },
+      {
+        "bug": "lots within 40 m counted again at 40 to 60 m",
+        "file": "corridor/screening.py",
+        "first_failing_test": "tests/test_screening.py::test_distance_counts_match_lot_distances",
+        "id": "A13",
+        "status": "killed"
+      },
+      {
         "bug": "score direction reversed",
         "file": "corridor/options.py",
         "first_failing_test": "tests/test_options.py::test_min_max_scores_and_non_discriminating_criteria",
@@ -296,6 +317,13 @@
         "file": "corridor/options.py",
         "first_failing_test": "tests/test_round2.py::test_random_weights_count_the_winner",
         "id": "S08",
+        "status": "killed"
+      },
+      {
+        "bug": "building threshold ignored",
+        "file": "corridor/options.py",
+        "first_failing_test": "tests/test_round2.py::test_building_threshold_is_applied_to_the_area_in_the_footprint",
+        "id": "S09",
         "status": "killed"
       },
       {
@@ -404,9 +432,9 @@
         "status": "killed"
       }
     ],
-    "seconds": 286,
+    "seconds": 370,
     "survived": [],
-    "total": 57
+    "total": 61
   },
   "first": {
     "equivalent": 0,

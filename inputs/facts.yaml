@@ -42,23 +42,27 @@ sources:
   M1:
     title: Legislative changes to facilitate future planning and development of underground space (press release, 12 Feb 2015)
     publisher: Ministry of Law
-    url: https://www.mlaw.gov.sg/news/press-releases/legislative-changes-planning-development-underground-space/
-    sha256: 60cc2f6a64884fe79ee7ad9d8d42d1b49794ae30826113fcb901a353274df483
+    url: https://www.mlaw.gov.sg/newsroom/news/legislative-changes-planning-development-underground-space/
+    sha256: 01e80f78bef3b8034c73ac8fa2bc160450ed3f84ff28bd144c265544d2b92bb7
+    note: The Ministry of Law moved this page after 2026-11-24; address, hash and quote re-checked on 2026-12-23.
   M2:
     title: Fact sheet on State Lands (Amendment) Bill and Land Acquisition (Amendment) Bill (13 Mar 2015)
     publisher: Ministry of Law
     url: https://www.mlaw.gov.sg/files/news/parliamentary-speeches/2015/03/Factsheet%20on%20LAA%20and%20SLA.pdf
     sha256: d816b57154a4be853ec4170e2b382100b2311e445c435b7791c76b13ea0384c5
+    note: This address no longer resolved on 2026-12-23 and no new one was found; no VERIFIED row takes its quote from this document.
   M3:
     title: Second Reading Speech on the Land Acquisition (Amendment) Bill 2015 (13 Mar 2015)
     publisher: Ministry of Law
-    url: https://mlaw.gov.sg/news/parliamentary-speeches/2r-land-acquisition-amendment-bill-2015
-    sha256: 173b09c5b848b09eb119ff1ded0c337a38373bbb81c1474b1e3a5d30da00d374
+    url: https://www.mlaw.gov.sg/newsroom/news/2r-land-acquisition-amendment-bill-2015/
+    sha256: 4d8576eab4ce9197e07f80477f4669224b316c1ac022e60a43032225b851593b
+    note: The Ministry of Law moved this page after 2026-11-24; address, hash and quote re-checked on 2026-12-23.
   M4:
     title: Fact sheet on Land Acquisition (Amendment) Bill (5 Aug 2014)
     publisher: Ministry of Law
     url: https://www.mlaw.gov.sg/files/news/parliamentary-speeches/2014/08/Factsheet%20for%20LAA_2R_2014.pdf
     sha256: 0555b1f14e7610a7099d46fc000055a55c4460c9ece6b3e5a75ebd00eb82d229
+    note: This address no longer resolved on 2026-12-23 and no new one was found; no VERIFIED row takes its quote from this document.
   S1:
     title: Acquisition of land (page last updated 26 August 2025)
     publisher: Singapore Land Authority

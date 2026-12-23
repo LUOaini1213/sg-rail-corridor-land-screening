@@ -69,6 +69,10 @@ MUTANTS = [
     # added after the first run, with the code it tests (buildings counted per lot)
     ("A09", SCR, "ids.setdefault(r.LOT_KEY, set()).update(found)", "ids[r.LOT_KEY] = found", "buildings of earlier pieces in a lot forgotten"),
     ("A10", SCR, "return {k: len(v) for k, v in ids.items()}", "return {k: len(v) + 1 for k, v in ids.items()}", "one building too many per lot"),
+    # added in the review of 2026-12-23
+    ("A11", SCR, "out = gpd.overlay(pieces[[\"take\", \"geometry\"]], land_use[[\"LU_DESC\", \"geometry\"]], how=\"intersection\", keep_geom_type=True)", "out = gpd.sjoin(pieces[[\"take\", \"geometry\"]], land_use[[\"LU_DESC\", \"geometry\"]])", "whole piece booked to every zone it touches"),
+    ("A12", SCR, 'sched["protection_zone_m2"] + perm) > 0', 'sched["protection_zone_m2"]) > 0', "a lot wholly under the structure not counted within 40 m"),
+    ("A13", SCR, '((sched["safety_zone_m2"] > 0) & ~within)', '(sched["safety_zone_m2"] > 0)', "lots within 40 m counted again at 40 to 60 m"),
     # scoring
     ("S01", OPT, "out = (worst - raw) / span.replace(0, np.nan)", "out = (raw - best) / span.replace(0, np.nan)", "score direction reversed"),
     ("S02", OPT, "return out.fillna(1.0)", "return out.fillna(0.0)", "ties score zero"),
@@ -78,6 +82,7 @@ MUTANTS = [
     ("S06", OPT, "w[j] = w[j] * f", "w[j] = f", "one-at-a-time sets the weight instead of scaling it"),
     ("S07", OPT, "w[j] = 0.0", "w[j] = 1.0", "leave-one-out keeps the criterion"),
     ("S08", OPT, "first[rank(weighted(scores, w))[0]] += 1", "first[rank(weighted(scores, w))[-1]] += 1", "random weights count the last place"),
+    ("S09", OPT, 'buildings[v]["area_in_footprint_m2"] >= t', 'buildings[v]["area_in_footprint_m2"] >= 0', "building threshold ignored"),
     # database update and rules
     ("D01", DB, "out_keys, in_keys = sorted(set(ko) - set(kn)), sorted(set(kn) - set(ko))", "out_keys, in_keys = sorted(set(kn) - set(ko)), sorted(set(ko) - set(kn))", "in and out of scope swapped"),
     ("D02", DB, 'self.interests.loc[idx, ["status", "updated"]] = ["withdrawn", AS_OF]', 'self.interests.loc[idx, ["status", "updated"]] = ["proposed", AS_OF]', "interests out of scope not withdrawn"),

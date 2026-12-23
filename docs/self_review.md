@@ -31,6 +31,19 @@
   show the check working, but they would have to move.
 - No ground levels were used: depths are assumed directly in metres relative to the Singapore Height Datum, and
   there is no settlement or building-damage assessment.
-- The sliver and building thresholds (one square metre each) were not varied; counts near them could move.
+- The one square metre sliver threshold was not varied; lot counts near it could move. The building threshold was
+  varied later (see "Later review").
 - OpenStreetMap completeness was checked only against URA's housing-block footprints.
 - The data are a snapshot downloaded on 2026-11-24; SLA's cadastral layer is updated weekly.
+
+## Later review (2026-12-23)
+
+- The building threshold decides the ranking: with buildings counted only from 100 square metres in the footprint,
+  variant B ranks first, not A. The README, the briefing note and the sensitivity table now say so.
+- Variants B and C were labelled "under" a road, but less than a quarter of either tunnel lies under the Master Plan
+  road zone. They are now "West" and "East", and the summary table gives the area under the road zone.
+- The area-by-zone table used the dominant zone of each lot; it now uses the zone under each part of the works.
+- Lots within 40 m missed one lot that lies wholly under a station box, and the row for 40 to 60 m counted again lots
+  already inside 40 m. Both are corrected.
+- `scripts/check_quotes.py` passed when a source could not be downloaded. It now fails; two moved Ministry of Law
+  addresses were updated.

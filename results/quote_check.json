@@ -36,11 +36,11 @@
   },
   "sources": {
     "D1": {
-      "bytes": 1275,
+      "bytes": 1296,
       "sha256_matches_recorded": false
     },
     "D2": {
-      "bytes": 1526,
+      "bytes": 1591,
       "sha256_matches_recorded": false
     },
     "L1c": {
@@ -56,20 +56,20 @@
       "sha256_matches_recorded": true
     },
     "M1": {
-      "bytes": 43572,
+      "bytes": 257203,
       "sha256_matches_recorded": true
     },
     "M3": {
-      "bytes": 46277,
+      "bytes": 272665,
       "sha256_matches_recorded": true
     },
     "S1": {
-      "bytes": 466132,
-      "sha256_matches_recorded": true
+      "bytes": 303432,
+      "sha256_matches_recorded": false
     },
     "S2": {
-      "bytes": 437838,
-      "sha256_matches_recorded": true
+      "bytes": 275327,
+      "sha256_matches_recorded": false
     },
     "T1": {
       "bytes": 3861722,
@@ -84,7 +84,7 @@
       "sha256_matches_recorded": true
     },
     "U2": {
-      "bytes": 459532,
+      "bytes": 295602,
       "sha256_matches_recorded": false
     }
   },

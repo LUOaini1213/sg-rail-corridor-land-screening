@@ -18,12 +18,13 @@ def variant_summary(summary: dict) -> str:
         ("Permanent surface take, station boxes (m2)", lambda s: _n(s["totals"]["permanent_surface_m2"])),
         ("Tunnel stratum (m2)", lambda s: _n(s["totals"]["permanent_subterranean_m2"])),
         ("- under lots not shown as State land (m2)", lambda s: _n(s["totals"]["subterranean_not_state_m2"])),
+        ("- under the Master Plan road zone (m2)", lambda s: _n(s["by_land_use_m2"].get("ROAD", {}).get("permanent_subterranean", 0.0))),
         ("Temporary occupation, worksites (m2)", lambda s: _n(s["totals"]["temporary_surface_m2"])),
         ("Buildings inside boxes or worksites (OSM)", lambda s: str(s["buildings"]["in_surface_take"])),
         ("Buildings above the tunnels (OSM)", lambda s: str(s["buildings"]["above_tunnels"])),
-        ("- of which URA-listed HDB blocks", lambda s: str(s["buildings"]["mp_hdb_above_tunnels"])),
+        ("HDB blocks above the tunnels (URA layer, counted separately)", lambda s: str(s["buildings"]["mp_hdb_above_tunnels"])),
         ("Lots within 40 m of the structure (any part)", lambda s: str(s["zones"]["within_protection_distance_lots"])),
-        ("Other lots 40 to 60 m from the structure", lambda s: str(s["zones"]["safety_zone"]["lots_outside_footprint"])),
+        ("Other lots, nearest part 40 to 60 m from the structure", lambda s: str(s["zones"]["only_in_safety_band_lots"])),
     ]
     head = "| | " + " | ".join(f"{k}: {summary[k]['label']}" for k in ks) + " |"
     out = [head, "|---|" + "---|" * len(ks)]
@@ -99,6 +100,9 @@ def sensitivity(cmp: dict) -> str:
                f"{cmp['leave_one_out_same_winner']} of {len(cmp['leave_one_out'])} |")
     shares = ", ".join(f"{k} {100 * cmp['random_weights_first_share'][k]:.1f}%" for k in ks)
     out.append(f"| {cmp['random_weights_n']:,} random weightings: share ranked first | {shares} |")
+    for r in cmp["building_threshold"]:
+        out.append(f"| Author's weights, a building counts from {r['threshold_m2']:,.0f} m2 in the footprint | {' > '.join(r['ranking'])} "
+                   f"({r['winner']} first in {100 * r['winner_random_share']:.1f}% of random weightings) |")
     return "\n".join(out)
 
 
